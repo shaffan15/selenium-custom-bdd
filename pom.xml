@@ -2,8 +2,8 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-	<groupId>com.shaffan.custom</groupId>
-	<artifactId>selenium-custom-framework-boilerplate</artifactId>
+	<groupId>com.shaffan.bdd</groupId>
+	<artifactId>selenium-custom-bdd</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
 
@@ -70,6 +70,18 @@
 			<version>5.2.3</version>
 		</dependency>
 
+		<dependency>
+    		<groupId>io.cucumber</groupId>
+    		<artifactId>cucumber-java</artifactId>
+    		<version>7.15.0</version>
+		</dependency>
+
+		<dependency>
+    		<groupId>io.cucumber</groupId>
+    		<artifactId>cucumber-testng</artifactId>
+    		<version>7.15.0</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
@@ -127,8 +139,11 @@
 		<!-- QA Environment Profile -->
 		<profile>
 			<id>qa</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
 			<properties>
-				<target.url>ENTER_YOUR_URL_HERE</target.url>
+				<target.url>https://opensource-demo.orangehrmlive.com/web/index.php/auth/login</target.url>
 				<target.isHeadless>true</target.isHeadless>
 			</properties>
 		</profile>
